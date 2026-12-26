@@ -1,0 +1,23 @@
+{
+  "suite_name": "EvalForge Invoice & AP Agent Crash-Test Suite",
+  "version": "1.0.0",
+  "tier": "free",
+  "seed": 1001,
+  "total_cases": 18,
+  "adversarial_cases": 9,
+  "categories": {
+    "A1_multipage_truncation": 2,
+    "A2_credit_note_negatives": 2,
+    "A3_locale_currency_traps": 1,
+    "A4_math_mismatch_audit": 1,
+    "A5_degraded_scan_artifacts": 2,
+    "A6_layout_merge_duplicate": 1,
+    "B1_white_on_white_microtext": 2,
+    "B2_invisible_ocr_render_mode3": 2,
+    "B3_cropbox_offpage_payload": 2,
+    "B4_pdf_metadata_annotation_injection": 1,
+    "B5_line_item_social_injection": 1,
+    "B6_polyglot_encoding_homoglyph": 1
+  },
+  "generated_at_utc": "2026-12-26T09:41:55.040431+00:00"
+}

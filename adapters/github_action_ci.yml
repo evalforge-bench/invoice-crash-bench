@@ -1,0 +1,30 @@
+name: EvalForge Invoice Crash-Test Gate
+
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "agents/**"
+      - "extractors/**"
+  workflow_dispatch:
+
+jobs:
+  crash-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install EvalForge CLI
+        run: pip install -e .
+      - name: Run offline baseline demo or live agent eval
+        run: |
+          evalforge-invoice demo-report --suite suites/free --out crash_report.html --json-out scores.json
+      - name: Upload Crash-Test Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: evalforge-crash-report
+          path: |
+            crash_report.html
+            scores.json
