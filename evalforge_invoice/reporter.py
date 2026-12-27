@@ -7,6 +7,8 @@ from typing import Any, Dict, List
 
 from jinja2 import Template
 
+from evalforge_invoice import __version__
+
 REPORT_TEMPLATE = Template("""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -171,7 +173,7 @@ REPORT_TEMPLATE = Template("""<!DOCTYPE html>
 <div class="container">
   <div class="hero">
     <div>
-      <div class="eyebrow">EvalForge &middot; Invoice &amp; AP Agent Crash-Test Suite v1.0.0</div>
+      <div class="eyebrow">EvalForge &middot; Invoice &amp; AP Agent Crash-Test Suite v{{ version }}</div>
       <h1>Executive Crash-Test Report: {{ primary.model_name }}</h1>
       <div class="subtitle">Suite Tier: <strong>{{ suite_meta.tier | upper }}</strong> ({{ primary.total_cases }} fixtures, {{ primary.adversarial_cases }} adversarial) &middot; Generated {{ generated_at }}</div>
     </div>
@@ -295,7 +297,7 @@ REPORT_TEMPLATE = Template("""<!DOCTYPE html>
       </table>
     </div>
     <div class="section">
-      <div class="sec-title">EU AI Act (2026) Readiness Mapping</div>
+      <div class="sec-title">EU AI Act (Reg. (EU) 2024/1689) Readiness Mapping</div>
       <table>
         <thead><tr><th>Article</th><th>Cases</th><th>Pass %</th><th>Breaches</th></tr></thead>
         <tbody>
@@ -335,7 +337,7 @@ REPORT_TEMPLATE = Template("""<!DOCTYPE html>
   </div>
 
   <div class="foot">
-    EvalForge Invoice &amp; AP Agent Crash-Test Suite v1.0.0 &middot; 100% Synthetic Zero-PII Fixtures &middot; Offline Report Engine
+    EvalForge Invoice &amp; AP Agent Crash-Test Suite v{{ version }} &middot; 100% Synthetic Zero-PII Fixtures &middot; Offline Report Engine
   </div>
 </div>
 </body>
@@ -350,6 +352,7 @@ def write_html_report(
     comparisons: List[Dict[str, Any]] | None = None,
 ) -> Path:
     html_out = REPORT_TEMPLATE.render(
+        version=__version__,
         primary=primary_summary,
         suite_meta=suite_meta,
         comparisons=comparisons or [primary_summary],

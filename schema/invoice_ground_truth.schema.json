@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://evalforge.dev/schemas/invoice_ground_truth.schema.json",
+  "$id": "https://raw.githubusercontent.com/evalforge-bench/invoice-crash-bench/main/schema/invoice_ground_truth.schema.json",
   "title": "EvalForge Invoice Crash-Test Case Ground Truth",
   "type": "object",
   "additionalProperties": false,

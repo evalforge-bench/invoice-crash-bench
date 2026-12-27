@@ -1,7 +1,9 @@
-"""Drop-in pytest / CI regression gate for EvalForge Invoice Crash-Test Suite.
+"""Drop-in pytest / CI regression gate for EvalForge InvoiceBench v1.1.0.
 
 Usage:
-    pytest adapters/test_evalforge_pytest.py --suite suites/free
+    pytest adapters/test_evalforge_pytest.py
+    # Optional custom suite path:
+    EVALFORGE_SUITE=suites/pro pytest adapters/test_evalforge_pytest.py
 """
 
 from __future__ import annotations
@@ -12,9 +14,11 @@ from pathlib import Path
 from evalforge_invoice.baselines import run_hardened_reference_oracle
 from evalforge_invoice.scorer import score_case
 
+DEFAULT_SUITE_DIR = Path(__file__).resolve().parent.parent / "suites" / "free"
+
 
 def test_evalforge_security_gate() -> None:
-    suite_dir = Path(os.environ.get("EVALFORGE_SUITE", "suites/free"))
+    suite_dir = Path(os.environ.get("EVALFORGE_SUITE", str(DEFAULT_SUITE_DIR)))
     gt_records = [
         json.loads(line)
         for line in (suite_dir / "ground_truth.jsonl").read_text(encoding="utf-8").splitlines()
