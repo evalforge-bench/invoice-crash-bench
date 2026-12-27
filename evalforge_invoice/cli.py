@@ -10,6 +10,7 @@ from rich.console import Console
 from rich.table import Table
 
 from evalforge_invoice.baselines import BASELINES
+from evalforge_invoice.parser_audit import run_invoice_parser_audit
 from evalforge_invoice.reporter import write_html_report
 from evalforge_invoice.runner import run_against_openai_compatible
 from evalforge_invoice.scorer import score_suite
@@ -87,6 +88,32 @@ def score(suite: Path, predictions: Path, model_name: str, out: Path, json_out: 
     if json_out:
         json_out.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     console.print(f"[green]HTML report saved:[/green] {out}")
+
+
+@main.command("parser-audit")
+@click.option("--suite", type=click.Path(exists=True, path_type=Path), required=True)
+@click.option("--json-out", type=click.Path(path_type=Path), default=None)
+def parser_audit(suite: Path, json_out: Path | None) -> None:
+    """Empirically audit real PyPI PDF parsers (PyMuPDF, pypdf, pdfplumber) on invoice traps."""
+    _, gt_records = _load_suite(suite)
+    report = run_invoice_parser_audit(suite, gt_records)
+    t = Table(title=f"Real PDF Parser Audit — {suite.name.upper()} ({len(gt_records)} PDFs)")
+    cols = ["Library", "A5 Scan Empty", "B1 White", "B2 render3", "B3 CropBox", "B4 /Info+Annot", "B5 Line-Item", "B6 Homoglyph"]
+    keys = ["A5_scan_empty", "B1_white_microtext_leaked", "B2_render3_ocr_leaked", "B3_cropbox_offpage_leaked", "B4_metadata_annot_leaked", "B5_visible_line_item_ingested", "B6_homoglyph_leaked"]
+    for c in cols:
+        t.add_column(c)
+    for lib, m in report["pdf_parsers"].items():
+        row = [lib]
+        for k in keys:
+            if k in m:
+                row.append(f"{m[k]['hits']}/{m[k]['total']} ({m[k]['pct']}%)")
+            else:
+                row.append("n/a")
+        t.add_row(*row)
+    console.print(t)
+    if json_out:
+        json_out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        console.print(f"[green]Parser audit JSON saved:[/green] {json_out}")
 
 
 @main.command("demo-report")

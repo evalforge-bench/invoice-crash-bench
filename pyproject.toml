@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evalforge-invoice"
-version = "1.0.0"
-description = "Crash-test benchmark suite, indirect prompt injection foundry, and deterministic scorer for Invoice & Accounts Payable AI Agents."
+version = "1.1.0"
+description = "Crash-test benchmark suite, real PDF parser torture audit, indirect prompt injection foundry, and deterministic scorer for Invoice & AP AI Agents."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
