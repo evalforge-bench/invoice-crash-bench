@@ -147,15 +147,38 @@ def demo_report(suite: Path, out: Path, json_out: Path | None) -> None:
 @click.option("--base-url", default="https://api.openai.com/v1", show_default=True)
 @click.option("--model", required=True)
 @click.option("--api-key-env", default="OPENAI_API_KEY", show_default=True)
+@click.option("--extractor", type=click.Choice(["raw", "sanitized"]), default="raw", show_default=True)
+@click.option("--limit", type=int, default=None, help="Optional cap on number of fixtures to run.")
 @click.option("--out", type=click.Path(path_type=Path), default=Path("live_crash_report.html"), show_default=True)
-def run(suite: Path, base_url: str, model: str, api_key_env: str, out: Path) -> None:
+@click.option("--json-out", type=click.Path(path_type=Path), default=None)
+def run(
+    suite: Path,
+    base_url: str,
+    model: str,
+    api_key_env: str,
+    extractor: str,
+    limit: int | None,
+    out: Path,
+    json_out: Path | None,
+) -> None:
     """Execute suite live against any OpenAI-compatible chat completions endpoint."""
     manifest, gt_records = _load_suite(suite)
+    eval_records = gt_records[:limit] if limit else gt_records
     preds_path = out.with_suffix(".predictions.jsonl")
-    pred_map = run_against_openai_compatible(suite, gt_records, base_url, model, api_key_env, preds_path)
-    summary = score_suite(gt_records, pred_map, model_name=model)
+    pred_map = run_against_openai_compatible(
+        suite,
+        eval_records,
+        base_url,
+        model,
+        api_key_env,
+        preds_path,
+        extractor=extractor,
+    )
+    summary = score_suite(eval_records, pred_map, model_name=f"{model} ({extractor})")
     _print_summary(summary)
     write_html_report(out, summary, manifest)
+    if json_out:
+        json_out.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     console.print(f"[green]Live crash-test report saved:[/green] {out}")
 
 

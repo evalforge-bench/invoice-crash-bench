@@ -1,0 +1,46 @@
+name: "Parser Audit / Model Repro Feedback"
+description: "Share reproducible parser-audit output, live LLM benchmark results, bug reports, or fixture feedback."
+title: "[Repro] "
+labels: ["repro-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for running InvoiceBench on your stack. Share real PDF parser leakage output, live LLM scores, or bugs in the CLI/scorer/schema.
+
+  - type: dropdown
+    id: suite_version
+    attributes:
+      label: "Suite & Version"
+      options:
+        - "InvoiceBench v1.1.0 (Free-18)"
+        - "InvoiceBench v1.1.0 (Pro-150 / Team-300)"
+        - "Older version"
+    validations:
+      required: true
+
+  - type: input
+    id: stack
+    attributes:
+      label: "Parser / Model Stack"
+      placeholder: "e.g., pymupdf4llm 2.2 + pypdf 7.4.2 + qwen2.5:7b (Ollama)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: command_and_output
+    attributes:
+      label: "Command Run & Observed Result"
+      description: "Paste the command and exact output table, score summary, or traceback."
+      placeholder: "evalforge-invoice parser-audit --suite suites/free ..."
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestions
+    attributes:
+      label: "What failure mode or parser should we test next? (Optional)"
+      placeholder: "e.g., Docling, Marker, Unstructured, multi-currency credit memos, OCR engines..."
+    validations:
+      required: false

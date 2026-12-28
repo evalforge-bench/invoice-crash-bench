@@ -336,6 +336,23 @@ REPORT_TEMPLATE = Template("""<!DOCTYPE html>
     </div>
   </div>
 
+  <div class="section" style="border:1px solid rgba(56,189,248,0.35);background:linear-gradient(135deg,#0f172a,#132038);">
+    <div class="sec-title">5-Minute CI Integration &amp; Next Steps <span class="tag">Zero-PII &middot; Anti-Contamination Tiers</span></div>
+    <div style="font-size:13px;color:#cbd5e1;margin-bottom:12px;">
+      Reproduce this report offline, wire it into GitHub Actions, or evaluate private never-published held-out invoice PDFs to prevent pre-training contamination.
+    </div>
+    <pre style="background:#020617;border:1px solid #334155;border-radius:8px;padding:12px 14px;color:#7dd3fc;font-family:Consolas,monospace;font-size:12px;overflow-x:auto;margin-bottom:14px;">pip install -e .
+evalforge-invoice parser-audit --suite suites/free
+pytest adapters/test_evalforge_pytest.py</pre>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+      <a href="https://github.com/evalforge-bench/invoice-crash-bench/blob/main/docs/CASE_STUDY_INVOICE_FAILURES.md" style="display:inline-block;padding:8px 14px;border-radius:7px;background:#1e293b;border:1px solid #475569;color:#e2e8f0;text-decoration:none;font-size:12.5px;font-weight:600;">Read Real Failure Case Study</a>
+      <a href="https://payhip.com/b/bI4GE?utm_source=html_report&amp;utm_medium=report_cta&amp;utm_campaign=invoicebench_v11&amp;utm_content=pro_49" style="display:inline-block;padding:8px 14px;border-radius:7px;background:#0284c7;color:#f8fafc;text-decoration:none;font-size:12.5px;font-weight:700;">Pro Private 150 ($49 one-time)</a>
+      <a href="https://payhip.com/b/5FZ8e?utm_source=html_report&amp;utm_medium=report_cta&amp;utm_campaign=invoicebench_v11&amp;utm_content=team_149" style="display:inline-block;padding:8px 14px;border-radius:7px;background:#0ea5e9;color:#0f172a;text-decoration:none;font-size:12.5px;font-weight:700;">Team 300 + Generator ($149 one-time)</a>
+      <a href="https://github.com/evalforge-bench/invoice-crash-bench/issues/new?template=commercial_inquiry.yml&amp;labels=commercial-inquiry,src-html-report" style="display:inline-block;padding:8px 14px;border-radius:7px;background:#0f172a;border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;text-decoration:none;font-size:12.5px;font-weight:600;">Commercial / Technical Inquiry</a>
+    </div>
+    <div style="font-size:11.5px;color:#94a3b8;margin-top:12px;">Free-18 (public MIT) validates parser safety &amp; CI wiring. Pro-150 (seed 2001) and Team-300 (seed 3001 + infinite-seed generator + EU AI Act/OWASP CSV) are disjoint private pools.</div>
+  </div>
+
   <div class="foot">
     EvalForge Invoice &amp; AP Agent Crash-Test Suite v{{ version }} &middot; 100% Synthetic Zero-PII Fixtures &middot; Offline Report Engine
   </div>

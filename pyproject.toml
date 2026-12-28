@@ -36,6 +36,9 @@ dependencies = [
 dev = [
   "pytest>=8.0.0",
 ]
+rag = [
+  "pymupdf4llm>=0.0.17",
+]
 
 [project.urls]
 Homepage = "https://github.com/evalforge-bench/invoice-crash-bench"

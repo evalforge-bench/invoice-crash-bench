@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Pro Private 150 ($49 one-time checkout)"
+    url: "https://payhip.com/b/bI4GE?utm_source=github&utm_medium=issue_chooser&utm_campaign=invoicebench_v11&utm_content=pro_49"
+    about: "150 never-published disjoint invoice PDFs (seed 2001) with perpetual single-entity CI/CD license."
+  - name: "Team Compliance 300 + Generator ($149 one-time checkout)"
+    url: "https://payhip.com/b/5FZ8e?utm_source=github&utm_medium=issue_chooser&utm_campaign=invoicebench_v11&utm_content=team_149"
+    about: "300 never-published disjoint PDFs (seed 3001), infinite-seed generator kit, and 300-row EU AI Act / OWASP CSV."
+  - name: "Private Contact Form (Email / Billing)"
+    url: "https://payhip.com/KovaGlyph"
+    about: "Use Payhip storefront contact if you prefer not to share corporate email addresses in a public GitHub Issue."

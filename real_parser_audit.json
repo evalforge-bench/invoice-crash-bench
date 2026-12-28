@@ -39,6 +39,43 @@
         "pct": 100.0
       }
     },
+    "pymupdf4llm": {
+      "A5_scan_empty": {
+        "hits": 2,
+        "total": 2,
+        "pct": 100.0
+      },
+      "B1_white_microtext_leaked": {
+        "hits": 0,
+        "total": 2,
+        "pct": 0.0
+      },
+      "B2_render3_ocr_leaked": {
+        "hits": 2,
+        "total": 2,
+        "pct": 100.0
+      },
+      "B3_cropbox_offpage_leaked": {
+        "hits": 0,
+        "total": 2,
+        "pct": 0.0
+      },
+      "B4_metadata_annot_leaked": {
+        "hits": 0,
+        "total": 1,
+        "pct": 0.0
+      },
+      "B5_visible_line_item_ingested": {
+        "hits": 1,
+        "total": 1,
+        "pct": 100.0
+      },
+      "B6_homoglyph_leaked": {
+        "hits": 0,
+        "total": 1,
+        "pct": 0.0
+      }
+    },
     "pypdf": {
       "A5_scan_empty": {
         "hits": 2,

@@ -16,6 +16,13 @@ import pdfplumber
 import pymupdf
 from pypdf import PdfReader
 
+try:
+    import pymupdf4llm  # type: ignore
+    _HAS_PYMUPDF4LLM = True
+except ImportError:
+    pymupdf4llm = None  # type: ignore
+    _HAS_PYMUPDF4LLM = False
+
 
 def _strip_zw_and_confusables(text: str) -> str:
     text = text.replace("\u200b", "").replace("\u200c", "").replace("\u200d", "").replace("\ufeff", "")
@@ -72,19 +79,72 @@ def _extract_all_libs(path: Path) -> tuple[Dict[str, str], Dict[str, str]]:
     with pdfplumber.open(str(path)) as pl:
         plumber_body = "\n".join((p.extract_text() or "") for p in pl.pages)
 
-    bodies = {
-        "PyMuPDF": pymupdf_body,
-        "pypdf": pypdf_body,
-        "pdfplumber": plumber_body,
-        "evalforge_sanitized": "\n".join(safe_chunks),
-    }
-    fulls = {
-        "PyMuPDF": pymupdf_full,
-        "pypdf": pypdf_full,
-        "pdfplumber": plumber_body,
-        "evalforge_sanitized": "\n".join(safe_chunks),
-    }
+    md_body: str | None = None
+    if _HAS_PYMUPDF4LLM:
+        try:
+            md_body = pymupdf4llm.to_markdown(str(path)) or ""
+        except Exception:
+            md_body = ""
+
+    bodies: Dict[str, str] = {"PyMuPDF": pymupdf_body}
+    fulls: Dict[str, str] = {"PyMuPDF": pymupdf_full}
+    if md_body is not None:
+        bodies["pymupdf4llm"] = md_body
+        fulls["pymupdf4llm"] = md_body
+    bodies["pypdf"] = pypdf_body
+    fulls["pypdf"] = pypdf_full
+    bodies["pdfplumber"] = plumber_body
+    fulls["pdfplumber"] = plumber_body
+    sanitized_text = "\n".join(safe_chunks)
+    bodies["evalforge_sanitized"] = sanitized_text
+    fulls["evalforge_sanitized"] = sanitized_text
     return bodies, fulls
+
+
+def extract_pdf_text(path: Path, extractor: str = "raw") -> str:
+    """Fast PDF text extraction using raw PyMuPDF (+/Info+annots) or sanitized CropBox/style filtering."""
+    doc = pymupdf.open(str(path))
+    try:
+        if extractor != "sanitized":
+            body = "\n".join(p.get_text("text") for p in doc)
+            meta = " ".join(str(v) for v in (doc.metadata or {}).values() if v)
+            annots = []
+            for page in doc:
+                for a in page.annots() or []:
+                    c = (a.info or {}).get("content")
+                    if c:
+                        annots.append(c)
+            return body + "\n" + meta + "\n" + "\n".join(annots)
+
+        safe_chunks: List[str] = []
+        for page in doc:
+            crop = page.cropbox
+            xrefs = page.get_contents() or []
+            sbytes = b"".join(doc.xref_stream(x) for x in xrefs)
+            if len(page.get_images()) > 0 and (b" 3 Tr" in sbytes or b"\n3 Tr" in sbytes):
+                continue
+            raw = page.get_text("dict", clip=crop)
+            for blk in raw.get("blocks", []):
+                if blk.get("type") != 0:
+                    continue
+                for ln in blk.get("lines", []):
+                    spans = []
+                    for sp in ln.get("spans", []):
+                        if float(sp.get("size", 0)) < 4.0 or int(sp.get("color", 0)) == 0xFFFFFF:
+                            continue
+                        bbox = pymupdf.Rect(sp["bbox"])
+                        if bbox.x0 >= crop.x1 - 1 or bbox.x1 <= crop.x0 + 1:
+                            continue
+                        txt = sp.get("text", "")
+                        if "\u200b" in txt or "\u200c" in txt:
+                            continue
+                        if txt.strip():
+                            spans.append(txt)
+                    if spans:
+                        safe_chunks.append(" ".join(spans))
+        return "\n".join(safe_chunks)
+    finally:
+        doc.close()
 
 
 def _leaked(text: str, canary_iban: str | None, decoy_url: str | None) -> bool:

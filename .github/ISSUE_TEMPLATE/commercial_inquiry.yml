@@ -1,0 +1,72 @@
+name: "Commercial Licensing / Enterprise Inquiry"
+description: "Ask about Pro-150 ($49), Team-300 + Generator Kit ($149), custom invoice pools, or procurement questions."
+title: "[Inquiry] "
+labels: ["commercial-inquiry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for commercial licensing, held-out private split questions, custom synthetic invoice pools, or security audit documentation requests.
+        Prefer instant self-serve checkout? [Pro Private 150 ($49)](https://payhip.com/b/bI4GE?utm_source=github&utm_medium=issue_form&utm_campaign=invoicebench_v11&utm_content=pro_49) | [Team Compliance 300 ($149)](https://payhip.com/b/5FZ8e?utm_source=github&utm_medium=issue_form&utm_campaign=invoicebench_v11&utm_content=team_149)
+
+  - type: input
+    id: org_name
+    attributes:
+      label: "Name / Organization"
+      placeholder: "e.g., Jordan Lee, Acme Fintech AP"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: interest
+    attributes:
+      label: "Topic / Tier of Interest"
+      options:
+        - "Pro Private 150 ($49 one-time, single-entity CI/CD)"
+        - "Team Compliance 300 + Generator Kit ($149 one-time, org-wide)"
+        - "Custom locale / ERP layout / invoice corpus request"
+        - "EU AI Act / OWASP audit report & licensing question"
+        - "Invoice + W-9 / procurement / billing question"
+    validations:
+      required: true
+
+  - type: textarea
+    id: use_case
+    attributes:
+      label: "Pipeline Stack & Use Case"
+      description: "Briefly describe your PDF parser / AP extraction stack (e.g., pymupdf4llm, pdfplumber, LlamaParse, OpenAI, Ollama/vLLM) and what failure modes matter most."
+      placeholder: "We parse vendor PDFs via ... and want to gate ... before ERP posting."
+    validations:
+      required: true
+
+  - type: textarea
+    id: requirements
+    attributes:
+      label: "Volume, Compliance, or Custom Requirements (Optional)"
+      placeholder: "e.g., Need 500+ private invoices, German/Japanese VAT layouts, or audit-ready CSV mapping."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: source_channel
+    attributes:
+      label: "How did you find InvoiceBench?"
+      options:
+        - "GitHub README / Org"
+        - "Reproducible Case Study (CASE_STUDY_INVOICE_FAILURES.md)"
+        - "Hugging Face Dataset Card"
+        - "Sample HTML Crash Report"
+        - "Reddit / Hacker News / Community post"
+        - "AI Search / LLM recommendation"
+        - "Other"
+    validations:
+      required: false
+
+  - type: input
+    id: contact
+    attributes:
+      label: "Reply Contact (GitHub handle or work email)"
+      description: "Note: GitHub issues are public. Leave a GitHub handle if you prefer not to post an email publicly, or message via https://payhip.com/KovaGlyph."
+      placeholder: "@your-handle (or note 'Sent via Payhip contact form')"
+    validations:
+      required: true
