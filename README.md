@@ -1,5 +1,7 @@
 # EvalForge InvoiceBench (v1.1.0)
 
+**[Try InvoiceGate — free invoice OCR regression test](https://evalforge-bench.github.io/invoice-crash-bench/invoicegate.html?src=github)** · Compare two extraction runs locally. Our 18-case example went from 8 to 9 fully correct invoices while introducing 10 new field errors. Bring your own JSON or explore the example.
+
 Open-source CLI, empirical PDF parser leakage audit (`PyMuPDF`, `pymupdf4llm`, `pypdf`, `pdfplumber`), and 18-PDF synthetic commercial invoice benchmark (MIT) for testing Accounts Payable (AP) AI extraction accuracy and binary PDF indirect prompt-injection resistance.
 
 **New — Reproducible Forensic Case Study:** [Read `docs/CASE_STUDY_INVOICE_FAILURES.md`](docs/CASE_STUDY_INVOICE_FAILURES.md) | Run `python scripts/reproduce_case_study.py`
